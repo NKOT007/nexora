@@ -8,4 +8,4 @@ jobs:
   envoyer:
     runs-on: ubuntu-latest
     steps:
-      - run: curl --fail --silent --max-time 60 "${{ vars.SITE_URL || 'https://SITE_A_REMPLACER' }}/api/cron/reminders"
+      - run: curl --fail --silent --max-time 60 "${{ vars.SITE_URL || 'https://nexora-five-peach.vercel.app' }}/api/cron/reminders"
