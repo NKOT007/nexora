@@ -1,0 +1,11 @@
+name: Rappels NEXORA
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+permissions: {}
+jobs:
+  envoyer:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl --fail --silent --max-time 60 "${{ vars.SITE_URL || 'https://SITE_A_REMPLACER' }}/api/cron/reminders"

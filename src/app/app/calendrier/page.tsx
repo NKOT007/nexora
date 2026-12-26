@@ -1,3 +1,4 @@
+import { q } from "@/lib/db";
 import { session } from "@/lib/auth";
 import { addEvent, remove } from "@/lib/actions";
 import { Submit } from "@/components/ui";
@@ -5,9 +6,9 @@ import Flash from "@/components/flash";
 import { day, fmt } from "@/lib/date";
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ m?: string }> }) {
-  const { db } = await session();
-  const { data } = await db.from("events").select("id,title,starts_at,place").gte("starts_at", new Date(new Date().setHours(0, 0, 0, 0)).toISOString()).order("starts_at").limit(200);
-  const days = Map.groupBy(data ?? [], (e) => day(e.starts_at));
+  const { user } = await session();
+  const data = await q("select id, title, starts_at, place from events where user_id = $1 and starts_at >= date_trunc('day', now() at time zone 'Africa/Douala') at time zone 'Africa/Douala' order by starts_at limit 200", [user.id]);
+  const days = Map.groupBy(data, (e) => day(e.starts_at));
   return (
     <>
       <h1>Calendrier</h1><Flash searchParams={searchParams} />

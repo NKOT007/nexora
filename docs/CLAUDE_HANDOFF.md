@@ -19,10 +19,10 @@ README and `docs/ARCHITECTURE.md` before making changes.
 - NEXORA is separate from all other user projects.
 
 ## Technical constraints
-- Keep Vercel + Supabase as the initial hosting platform.
-- Use Next.js, TypeScript and Supabase SSR patterns.
+- Hosting: Vercel with Neon PostgreSQL (changed from Supabase).
+- Use Next.js and TypeScript.
 - Use database migrations; do not make undocumented manual schema changes.
-- RLS must protect every user-owned row and Storage object.
+- Every query must be filtered by the signed-in user.
 - Never expose service-role credentials or AI provider secrets in client bundles.
 - Do not give an AI model direct database access.
 - AI actions must be validated by server-side code and require user approval where appropriate.

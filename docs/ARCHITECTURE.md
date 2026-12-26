@@ -8,13 +8,13 @@ documents, notifications, automations and specialized agents. The slogan is
 ## Initial stack
 - Next.js + TypeScript: web application and server-side routes.
 - Vercel: deployment and frontend hosting.
-- Supabase: PostgreSQL, Auth, Storage and Realtime where justified.
+- Neon: PostgreSQL. Authentication is handled by the application.
 - GitHub: source control and collaboration.
 
 ## Trust boundaries
 1. The browser is untrusted.
-2. Supabase Row Level Security is mandatory for every user-owned table.
-3. Never expose a Supabase service-role key in browser code or any NEXT_PUBLIC variable.
+2. Every query on user-owned data is filtered by the signed-in user id.
+3. Never expose database credentials in browser code.
 4. AI providers must only be called from server-side code.
 5. The AI model never receives direct database credentials.
 6. The backend validates every tool/action, user ownership and authorization.
@@ -38,8 +38,8 @@ documents, notifications, automations and specialized agents. The slogan is
 - admin: users, plans, providers, usage, moderation and audit.
 
 ## Deployment shape
-Vercel hosts the Next.js application. Supabase hosts managed PostgreSQL,
-authentication and private object storage. Scheduled work should use a reliable
+Vercel hosts the Next.js application. Neon hosts managed PostgreSQL.
+Private file storage is not set up yet. Scheduled work should use a reliable
 scheduler/queue pattern with idempotent jobs. Do not assume a browser tab remains
 open for reminders to run.
 
