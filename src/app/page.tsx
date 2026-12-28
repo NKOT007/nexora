@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Install from "@/components/install";
 import { CalendarDays, CheckSquare, Bell } from "lucide-react";
 
 export default function Home() {
@@ -10,6 +11,7 @@ export default function Home() {
         <p>Vos tâches, vos rendez-vous et vos rappels au même endroit.</p>
         <Link className="btn big" href="/inscription">Créer mon compte</Link>
         <p><Link href="/connexion">J&apos;ai déjà un compte</Link></p>
+        <Install />
       </section>
       <div className="grid">
         <div className="card"><CheckSquare aria-hidden /><h2>Tâches</h2><p>Priorités et échéances.</p></div>
