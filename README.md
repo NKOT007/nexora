@@ -1,4 +1,10 @@
 # NEXORA
+
+
+**En ligne :** https://nexora-five-peach.vercel.app
+
+> Projet réalisé avec l’aide d’une IA.
+
 **Your life. Better organized.** Tâches, calendrier et rappels. Next.js, PostgreSQL (Neon), Vercel.
 
 ## Installation
